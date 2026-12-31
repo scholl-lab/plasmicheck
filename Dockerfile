@@ -1,7 +1,7 @@
-FROM ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # ---- Build stage ----
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 AS build
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS build
 
 COPY --from=uv /uv /usr/local/bin/uv
 
@@ -27,7 +27,7 @@ WORKDIR /tmp/plasmicheck
 RUN uv sync --locked --no-dev --no-editable --no-cache && rm -rf /tmp/plasmicheck
 
 # ---- Runtime stage ----
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 AS runtime-base
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS runtime-base
 
 LABEL org.opencontainers.image.title="PlasmiCheck" \
       org.opencontainers.image.description="Plasmid DNA contamination detection in sequencing data" \
